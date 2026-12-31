@@ -1,0 +1,119 @@
+{
+ "note": "Phase 5 R4 table/bedside dressing and Phase 7 plants; placed by app/src/scene/props.js",
+ "props": [
+  {
+   "id": "ceramic_vase_02",
+   "file": "ceramic_vase_02.glb",
+   "bytes": 129480,
+   "source": "https://polyhaven.com/a/ceramic_vase_02",
+   "licence": "CC0-1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 1024; textures resized to 512 px (tools/build_props_phase8.sh)"
+  },
+  {
+   "id": "ceramic_vase_03",
+   "file": "ceramic_vase_03.glb",
+   "bytes": 112084,
+   "source": "https://polyhaven.com/a/ceramic_vase_03",
+   "licence": "CC0-1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 1024; textures resized to 512 px (tools/build_props_phase8.sh)"
+  },
+  {
+   "id": "tea_set_01",
+   "file": "tea_set_01.glb",
+   "bytes": 232632,
+   "source": "https://polyhaven.com/a/tea_set_01",
+   "licence": "CC0-1.0",
+   "authors": [
+    "James Ray Cock",
+    "Rico Cilliers",
+    "Jurita Burger"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 1024; textures resized to 512 px (tools/build_props_phase8.sh)"
+  },
+  {
+   "id": "potted_plant_04",
+   "file": "potted_plant_04.glb",
+   "bytes": 177528,
+   "source": "https://polyhaven.com/a/potted_plant_04",
+   "licence": "CC0-1.0",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 1024; textures resized to 512 px (tools/build_props_phase8.sh)"
+  },
+  {
+   "id": "wooden_bowl_01",
+   "file": "wooden_bowl_01.glb",
+   "bytes": 147204,
+   "source": "https://polyhaven.com/a/wooden_bowl_01",
+   "licence": "CC0-1.0",
+   "authors": [
+    "Oliver Harries"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 1024; textures resized to 512 px (tools/build_props_phase8.sh)"
+  },
+  {
+   "id": "potted_plant_01",
+   "file": "potted_plant_01.glb",
+   "bytes": 283656,
+   "source": "https://polyhaven.com/a/potted_plant_01",
+   "licence": "CC0-1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 simplify --ratio 0.04 --error 0.02, then optimize --compress meshopt --texture-compress webp --texture-size 1024"
+  },
+  {
+   "id": "potted_plant_02",
+   "file": "potted_plant_02.glb",
+   "bytes": 190676,
+   "source": "https://polyhaven.com/a/potted_plant_02",
+   "licence": "CC0-1.0",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 simplify --ratio 0.08 --error 0.02, then optimize --compress meshopt --texture-compress webp --texture-size 1024"
+  },
+  {
+   "id": "fern_02",
+   "file": "fern_02.glb",
+   "bytes": 82744,
+   "source": "https://polyhaven.com/a/fern_02",
+   "licence": "CC0-1.0",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 simplify --ratio 0.5 --error 0.02, then optimize --compress meshopt --texture-compress webp --texture-size 1024"
+  },
+  {
+   "id": "othonna_cerarioides",
+   "file": "othonna_cerarioides.glb",
+   "bytes": 349740,
+   "source": "https://polyhaven.com/a/othonna_cerarioides",
+   "licence": "CC0-1.0",
+   "authors": [
+    "James Ray Cock",
+    "Jenelle van Heerden"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 simplify --ratio 0.06 --error 0.02, then optimize --compress meshopt --texture-compress webp --texture-size 1024"
+  },
+  {
+   "id": "wooden_bowl_02",
+   "file": "wooden_bowl_02.glb",
+   "bytes": 168080,
+   "source": "https://polyhaven.com/a/wooden_bowl_02",
+   "licence": "CC0-1.0",
+   "authors": [
+    "Kuutti Siitonen"
+   ],
+   "built": "Poly Haven 1k glTF -> gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 1024"
+  }
+ ]
+}

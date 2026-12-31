@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "encoding": "v = (byte/255)^2.2 * scale",
+ "atlases": {
+  "deck": {
+   "map": "deck.ktx2",
+   "lamp": "deck_lamp.png",
+   "size": 2048,
+   "scale": {
+    "ao": 1.0,
+    "sky": 1.0,
+    "sun": 0.09686,
+    "lamp": 0.47677
+   }
+  },
+  "floors": {
+   "map": "floors.ktx2",
+   "lamp": "floors_lamp.png",
+   "size": 2048,
+   "scale": {
+    "ao": 1.0,
+    "sky": 1.00846,
+    "sun": 0.0994,
+    "lamp": 2.58886
+   }
+  },
+  "shell": {
+   "map": "shell.ktx2",
+   "lamp": "shell_lamp.png",
+   "size": 2048,
+   "scale": {
+    "ao": 1.0,
+    "sky": 1.00285,
+    "sun": 0.14184,
+    "lamp": 2.98534
+   }
+  }
+ },
+ "objects": {
+  "Plane_Plaster_0": "shell",
+  "FIN_brass_wet": "floors",
+  "FIN_graphite_headwall": "floors",
+  "FIN_indigo_wet": "floors",
+  "FIN_inlay_wet": "floors",
+  "FIN_ochre_headwall": "floors",
+  "FIN_olive_headwall": "floors",
+  "FIN_powder_wet": "floors",
+  "FLOOR_brass_0": "floors",
+  "FLOOR_indigo_0": "floors",
+  "FLOOR_inlay_0": "floors",
+  "FLOOR_passage_0": "floors",
+  "FLOOR_powder_0": "floors",
+  "FLOOR_utility_0": "floors",
+  "O_architraves": "floors",
+  "O_cornice": "floors",
+  "O_skirting": "floors",
+  "PART_0": "floors",
+  "PART_1": "floors",
+  "PART_2": "floors",
+  "Plane.001__0": "floors",
+  "Plane_TilesTravertine_0": "floors",
+  "SKIRT_0_9.19_5.82": "floors",
+  "SKIRT_0_9.30_5.82": "floors",
+  "SKIRT_1_8.04_6.81": "floors",
+  "SKIRT_1_8.15_6.81": "floors",
+  "SKIRT_2_9.31_19.93": "floors",
+  "SKIRT_2_9.42_19.93": "floors",
+  "Cube.010_Concrete048_0": "deck",
+  "Cube.011_Concrete048_0": "deck",
+  "Plane_Concrete048_0": "deck"
+ }
+}

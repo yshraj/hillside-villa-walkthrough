@@ -1,0 +1,32 @@
+{
+ "texture": "fabric_detail.png",
+ "channels": {
+  "r": {
+   "asset": "wool_boucle",
+   "url": "https://polyhaven.com/a/wool_boucle",
+   "licence": "CC0",
+   "repeat_m": [
+    0.3148,
+    0.3901
+   ]
+  },
+  "g": {
+   "asset": "poly_wool_herringbone",
+   "url": "https://polyhaven.com/a/poly_wool_herringbone",
+   "licence": "CC0",
+   "repeat_m": [
+    0.2701,
+    0.2757
+   ]
+  },
+  "b": {
+   "asset": "knitted_fleece",
+   "url": "https://polyhaven.com/a/knitted_fleece",
+   "licence": "CC0",
+   "repeat_m": [
+    0.2664,
+    0.2704
+   ]
+  }
+ }
+}

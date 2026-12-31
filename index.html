@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Hillside Villa: a walk-through</title>
+  <meta name="description" content="Original recreation of a villa walk-through: 24 viewpoints, walking with collision, floor plans and renders.">
+  <link rel="stylesheet" href="/src/ui/ui.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #202622; }
+    #view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; cursor: grab; }
+    #view:active { cursor: grabbing; }
+    body::before, body::after { content: ""; position: fixed; left: 0; right: 0; height: 22%; pointer-events: none; z-index: 1; }
+    body::before { top: 0; background: linear-gradient(rgba(12, 15, 13, 0.34), transparent); }
+    body::after { bottom: 0; background: linear-gradient(transparent, rgba(12, 15, 13, 0.3)); }
+    /* Loader (Phase 7): full-screen, brand colours of oblivioX (ink, cream, violet), Inter Tight (SIL OFL, public/fonts) */
+    @font-face { font-family: 'Inter Tight'; src: url('fonts/InterTight-latin-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    .loader { position: fixed; inset: 0; z-index: 20; background: #0b0b0d; color: #f4f2ee; font-family: 'Inter Tight', system-ui, sans-serif;
+      display: grid; grid-template-rows: auto 1fr auto; padding: clamp(20px, 4vw, 48px); transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1); will-change: transform; }
+    .loader[hidden] { display: none; }
+    .loader[data-state="leaving"] { transform: translateY(-101%); }
+    .loader[data-state="leaving"] .loader-num { opacity: 0; transition: opacity 0.3s; }
+    .loader-top { display: flex; align-items: center; gap: 12px; }
+    .loader-top svg { width: 34px; height: auto; color: #7b63f0; flex: none; }
+    .loader-top span { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+    .loader-mid { align-self: center; max-width: 1100px; }
+    .loader-title { font-weight: 300; font-size: clamp(26px, 4.4vw, 54px); letter-spacing: -0.025em; line-height: 1.05; margin: 0 0 clamp(10px, 2vw, 22px); max-width: 16ch; }
+    .loader-stage { font-size: clamp(14px, 1.4vw, 17px); color: #a99bff; min-height: 1.4em; }
+    .loader-note { font-size: 14px; color: #d9d3ff; margin: 10px 0 0; max-width: 60ch; }
+    .loader-note[hidden] { display: none; }
+    .loader-retry { margin-top: 16px; font: inherit; font-weight: 600; background: #7b63f0; color: #0b0b0d; border: 0; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+    .loader-retry[hidden] { display: none; }
+    .loader-retry:focus-visible { outline: 2px solid #f4f2ee; outline-offset: 3px; }
+    .loader-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .loader-num { font-weight: 200; font-size: clamp(88px, 22vw, 280px); line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+    .loader-credit { font-size: 12px; color: #8d8a99; text-align: right; max-width: 28ch; line-height: 1.4; }
+    .loader-line { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #7b63f0; transform-origin: left; transform: scaleX(0); }
+    .loader[data-state="failed"] .loader-line { background: #c8584a; }
+    @media (prefers-reduced-motion: reduce) { .loader { transition: opacity 0.2s; } .loader[data-state="leaving"] { transform: none; opacity: 0; } }
+  </style>
+</head>
+<body>
+  <canvas id="view" aria-label="3D walk-through of the villa. Use the Walk to list, the floor plans, or the keyboard to move."></canvas>
+
+  <div class="hud-title plate">
+    <svg class="seal" viewBox="341 362 398 356" fill="currentColor" aria-hidden="true"><polygon points="341,408 388,362 430,362 527.5,459.5 460,527"/><path fill-rule="evenodd" d="M341,670 L649,362 L691,362 L738,409 L430,717 L388,717 Z M540,497 L583,540 L540,583 L497,540 Z"/><polygon points="739,672 692,718 650,718 552.5,620.5 620,553"/></svg>
+    <div><div class="villa">The Hillside Villa</div><div class="title" id="vp-title"></div></div>
+  </div>
+
+  <nav id="dock" class="dock" aria-label="Controls">
+    <div class="bar-top plate">
+      <button type="button" data-act="walkto" aria-expanded="false">Walk to</button>
+      <button type="button" data-act="styles" aria-expanded="false">Styles</button>
+      <button type="button" data-act="plans" aria-expanded="false">Floor plans</button>
+      <button type="button" data-act="gallery">Gallery</button>
+      <span class="vsep"></span>
+      <span class="seg" role="group" aria-label="Time of day and lighting">
+        <button type="button" data-light="day" aria-pressed="true" title="Daylight (N cycles)">Day</button>
+        <button type="button" data-light="golden" aria-pressed="false">Golden</button>
+        <button type="button" data-light="dusk" aria-pressed="false">Dusk</button>
+        <button type="button" data-light="night" aria-pressed="false">Night</button>
+      </span>
+    </div>
+    <div class="levels plate" role="group" aria-label="Level">
+      <button type="button" data-act="home" title="Back to the street view (R)">Street</button>
+      <span class="seg" role="group" aria-label="Level">
+        <button type="button" data-level="roof" title="Roof terrace">Roof</button>
+        <button type="button" data-level="landing" title="First floor">First</button>
+        <button type="button" data-level="living" title="Ground floor">Ground</button>
+        <button type="button" data-level="street" title="Outside">Outside</button>
+      </span>
+    </div>
+    <div class="bar-bottom">
+      <button type="button" class="cta" data-act="inside">Walk inside <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <div class="cmd plate">
+        <span class="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+        <span class="hint">Drag to look</span>
+        <span class="hint"><kbd>Shift</kbd> Faster</span>
+        <span class="vsep"></span>
+        <button type="button" data-act="sound" aria-pressed="false" title="Footsteps and ambience, off until pressed (M)">Sound</button>
+        <button type="button" data-act="look360" aria-pressed="false">360°</button>
+        <button type="button" data-act="hide" title="Hide controls (H)">Hide</button>
+        <button type="button" data-act="fullscreen" title="Fullscreen (F)">Fullscreen</button>
+        <button type="button" data-act="help" aria-expanded="false" title="Help (?)">Help</button>
+      </div>
+    </div>
+  </nav>
+  <button type="button" id="show-ui" class="show-ui plate">Show controls</button>
+
+  <section id="panel" class="panel" hidden aria-labelledby="panel-title" tabindex="-1">
+    <header>
+      <h2 id="panel-title"></h2>
+      <button type="button" id="panel-close" aria-label="Close panel" title="Close (Esc)"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </header>
+    <div id="panel-body"></div>
+  </section>
+
+  <div id="lightbox" class="lightbox" tabindex="-1" hidden role="dialog" aria-modal="true" aria-label="Gallery">
+    <div id="gallery-view">
+      <div class="lb-bar">
+        <h2>Gallery</h2>
+        <span class="spacer"></span>
+        <span id="gallery-status" class="gallery-status" role="status"></span>
+        <button type="button" id="gallery-close" class="quiet">Close</button>
+      </div>
+      <div id="gallery" class="gallery-grid"></div>
+    </div>
+    <div id="lb-view" class="lb-view" hidden>
+      <div class="lb-bar">
+        <button type="button" id="lb-back"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>All pictures</button>
+        <span class="spacer"></span>
+        <span id="lb-count" class="lb-count"></span>
+        <button type="button" id="lb-zoom" aria-pressed="false">Zoom</button>
+        <button type="button" id="lb-close" class="quiet" aria-label="Close gallery">Close</button>
+      </div>
+      <div class="lb-stage">
+        <div class="lb-scroll"><img id="lb-img" alt=""></div>
+        <button type="button" id="lb-prev" class="lb-nav" aria-label="Previous picture"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button type="button" id="lb-next" class="lb-nav" aria-label="Next picture"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+      <p id="lb-caption" class="lb-caption" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Phase 6: screen-reader announcement of guided walks and arrivals (WCAG 4.1.3) -->
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="loading" class="loader" role="progressbar" aria-label="Loading the villa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="loader-top">
+      <svg viewBox="341 362 398 356" fill="currentColor" aria-hidden="true"><polygon points="341,408 388,362 430,362 527.5,459.5 460,527"/><path fill-rule="evenodd" d="M341,670 L649,362 L691,362 L738,409 L430,717 L388,717 Z M540,497 L583,540 L540,583 L497,540 Z"/><polygon points="739,672 692,718 650,718 552.5,620.5 620,553"/></svg>
+      <span>oblivioX</span>
+    </div>
+    <div class="loader-mid">
+      <h1 class="loader-title">The Hillside Villa</h1>
+      <div class="loader-stage" data-loader-stage aria-live="polite">Fetching the house</div>
+      <p class="loader-note" data-loader-note hidden></p>
+      <button type="button" class="loader-retry" data-loader-retry hidden>Try again</button>
+    </div>
+    <div class="loader-bottom">
+      <div class="loader-num" data-loader-num aria-hidden="true">0</div>
+      <div class="loader-credit">A walk-through, built on a CC BY 4.0 model by Visthétique</div>
+    </div>
+    <div class="loader-line" data-loader-line></div>
+  </div>
+
+  <footer class="credit">Model: "Modern Coastal Hillside Villa" by Visthétique (Sketchfab, CC BY 4.0). Skies: Poly Haven. Surfaces: ambientCG (CC0). Walk-through by oblivioX.</footer>
+  <div id="fade" class="fade" aria-hidden="true"></div>
+  <div id="intro-hint" class="intro-hint plate" role="status" hidden>
+    <strong>Welcome</strong>
+    <span id="intro-text"></span>
+  </div>
+  <button type="button" id="interact-prompt" class="interact-prompt plate" hidden><kbd>E</kbd><span id="interact-label"></span></button>
+  <div id="stick" hidden><div id="stick-knob"></div></div>
+  <pre id="debug" hidden></pre>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
